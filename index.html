@@ -364,9 +364,9 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: rgba(255, 253, 248, 0.88);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgba(255, 253, 248, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border-soft);
     transition: all 0.3s ease;
   }
@@ -433,7 +433,7 @@
   }
 
   /* =========================================
-     3. FULL-SCREEN MOTION HERO
+     3. FULL-SCREEN MOTION HERO (100% CLEAR VIDEO)
      ========================================= */
   .hero {
     position: relative;
@@ -445,7 +445,7 @@
     text-align: center;
     overflow: hidden;
     padding: 90px 20px 60px;
-    background: #F4ECE1;
+    background: #2C211B;
   }
 
   .hero-media {
@@ -472,16 +472,16 @@
     to { transform: scale(1.1); }
   }
 
-  /* Bright Warm Ivory Gradient Overlay for crisp text readability */
+  /* Very light subtle tint so moving video is 100% visible & white text is crisp */
   .hero-overlay {
     position: absolute;
     inset: 0;
     z-index: 2;
     background: linear-gradient(
       180deg,
-      rgba(255, 253, 248, 0.35) 0%,
-      rgba(59, 43, 35, 0.38) 45%,
-      rgba(255, 253, 248, 0.92) 100%
+      rgba(20, 14, 10, 0.22) 0%,
+      rgba(20, 14, 10, 0.30) 55%,
+      rgba(20, 14, 10, 0.52) 100%
     );
   }
 
@@ -508,78 +508,93 @@
     100% { transform: translateY(110vh) translateX(40px) rotate(360deg); opacity: 0; }
   }
 
+  /* COMPLETELY TRANSPARENT HERO CONTENT (NO BOX) */
   .hero-content {
     position: relative;
     z-index: 4;
     max-width: 680px;
-    background: rgba(255, 253, 248, 0.76);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(197, 155, 67, 0.38);
-    border-radius: 24px;
-    padding: 32px 22px;
-    box-shadow: 0 20px 50px rgba(72, 50, 32, 0.14);
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 12px 10px;
   }
 
   .hero-kicker {
-    font-size: 0.86rem;
-    color: var(--gold-dark);
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    margin-bottom: 10px;
+    font-size: clamp(0.85rem, 3.2vw, 1.02rem);
+    color: #FFFDF8;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    margin-bottom: 12px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
   }
 
   .hero-title {
-    font-size: clamp(1.85rem, 7.5vw, 3.1rem);
+    font-size: clamp(2rem, 8.5vw, 3.5rem);
     font-weight: 700;
-    color: var(--text-dark);
-    line-height: 1.4;
+    color: #FFFFFF;
+    line-height: 1.38;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
   }
 
   .hero-amp {
     display: block;
     font-family: var(--font-serif);
     font-style: italic;
-    font-size: clamp(1.8rem, 6vw, 2.6rem);
-    color: var(--gold);
+    font-size: clamp(1.9rem, 6.5vw, 2.8rem);
+    color: #F7DF9A;
     line-height: 1.1;
     margin: 4px 0;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
   }
 
   .hero-date {
-    margin-top: 14px;
-    font-size: 0.95rem;
-    color: var(--text-dark);
+    margin-top: 16px;
+    font-size: clamp(0.88rem, 3.2vw, 1.05rem);
+    color: #FFFDF8;
     font-weight: 500;
-    padding-top: 14px;
-    border-top: 1px solid var(--border-soft);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
   }
 
   .countdown-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 8px;
-    margin-top: 20px;
+    max-width: 360px;
+    margin: 22px auto 0;
   }
 
   .cd-box {
-    background: #FFFFFF;
-    border: 1px solid var(--border-soft);
+    background: rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: 12px;
-    padding: 10px 4px;
+    padding: 8px 4px;
   }
 
   .cd-num {
     display: block;
-    font-size: 1.25rem;
+    font-size: 1.2rem;
     font-weight: 700;
-    color: var(--gold-dark);
+    color: #FFFFFF;
     line-height: 1.2;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
   }
 
   .cd-label {
-    font-size: 0.72rem;
-    color: var(--text-muted);
+    font-size: 0.7rem;
+    color: #F8EFE0;
+  }
+
+  .scroll-cue {
+    display: inline-block;
+    margin-top: 22px;
+    color: #FFFDF8;
+    text-decoration: none;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    opacity: 0.9;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
   }
 
   /* =========================================
@@ -1224,7 +1239,7 @@
   </div>
 </nav>
 
-<!-- 3. FULL-SCREEN MOTION HERO -->
+<!-- 3. FULL-SCREEN MOTION HERO (100% CLEAR VIDEO) -->
 <header class="hero" id="hero">
   <img id="hero-fallback" class="hero-fallback-img" src="myanmar.jpg" alt="Wedding Couple" />
   <video id="hero-video" class="hero-media" autoplay loop muted playsinline>
@@ -1249,6 +1264,8 @@
       <div class="cd-box"><span class="cd-num" id="cd-mins">00</span><span class="cd-label" data-i18n="cd_m">မိနစ်</span></div>
       <div class="cd-box"><span class="cd-num" id="cd-secs">00</span><span class="cd-label" data-i18n="cd_s">စက္ကန့်</span></div>
     </div>
+
+    <a href="#outfits" class="scroll-cue" data-i18n="scroll_down">ဆက်ကြည့်ရန် ↓</a>
   </div>
 </header>
 
@@ -1714,6 +1731,7 @@
       nav_rsvp: 'တက်ရောက်မည်',
       hero_sub: 'ထိမ်းမြားမင်္ဂလာ ဧည့်ခံပွဲသို့ လေးစားစွာ ဖိတ်ကြားအပ်ပါသည်',
       hero_date: '၂၀၂၆ ခုနှစ်၊ ဒီဇင်ဘာလ ၂၇ ရက် • တနင်္ဂနွေနေ့ • နံနက် ၉:၀၀ နာရီ',
+      scroll_down: 'ဆက်ကြည့်ရန် ↓',
       cd_d: 'ရက်', cd_h: 'နာရီ', cd_m: 'မိနစ်', cd_s: 'စက္ကန့်',
       outfits_tag: 'Wedding Attire',
       outfits_title: 'မင်္ဂလာဝတ်စုံနှင့် အမှတ်တရများ',
@@ -1748,6 +1766,7 @@
       nav_rsvp: 'RSVP',
       hero_sub: 'Together with our families, we joyfully invite you to our wedding',
       hero_date: 'Sunday, December 27, 2026 • 9:00 AM',
+      scroll_down: 'Scroll Down ↓',
       cd_d: 'Days', cd_h: 'Hours', cd_m: 'Mins', cd_s: 'Secs',
       outfits_tag: 'Wedding Attire',
       outfits_title: 'Traditional & Modern Elegance',
